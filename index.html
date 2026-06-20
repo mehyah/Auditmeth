@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality Check Engine — Wuduh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,300..900;1,300..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #11141a; 
+    --ink2: #3e4357; 
+    --ink3: #757c94;
+    --paper: #f8f7f4; 
+    --card: #ffffff; 
+    --line: #e3dfd5;
+    
+    /* Wuduh Brand Identity Palette */
+    --accent: #142B5C; 
+    --accent-light: #1F3D7A;
+    --accent-soft: #EBF7FD;
+    --brand: #44B2E5;
+    --red: #b32424; 
+    --red-soft: #fdf2f2;
+    --amber: #a16207; 
+    --amber-soft: #fefce8;
+    --blue: #1d4ed8; 
+    --blue-soft: #eff6ff;
+    --gray: #4b5563; 
+    --gray-soft: #f3f4f6;
+    
+    --r: 16px; 
+    --rs: 10px;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f3f4f6; 
+      --ink2: #9ca3af; 
+      --ink3: #6b7280;
+      --paper: #0f1115; 
+      --card: #151922; 
+      --line: #262c3a;
+      --accent: #44B2E5; 
+      --accent-light: #5BBEEA;
+      --accent-soft: #0F2A3A;
+      --brand: #44B2E5;
+      --red: #f87171; 
+      --red-soft: #2d1919;
+      --amber: #fbbf24; 
+      --amber-soft: #2e2515;
+      --blue: #60a5fa; 
+      --blue-soft: #1e293b;
+      --gray: #9ca3af; 
+      --gray-soft: #1f2937;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 40px 24px;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .wuduh-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 86px;
+    background: var(--accent);
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(20, 43, 92, 0.18);
+    padding: 8px;
+    flex-shrink: 0;
+  }
+
+  .wuduh-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .header-titles h1 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .header-titles p {
+    color: var(--ink2);
+    font-size: 15px;
+    margin-top: 4px;
+  }
+
+  .badge-pilot {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(0, 75, 64, 0.15);
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 32px;
+  }
+
+  @media (max-width: 1024px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 32px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    margin-bottom: 24px;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .playbook-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--gray-soft);
+    padding: 6px;
+    border-radius: var(--rs);
+    margin-bottom: 24px;
+  }
+
+  .playbook-btn {
+    background: transparent;
+    border: none;
+    padding: 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink2);
+    border-radius: calc(var(--rs) - 2px);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .playbook-btn.active {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .input-group {
+    margin-bottom: 24px;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 24px;
+  }
+  
+  .input-group:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .label-desc {
+    font-size: 13.5px;
+    color: var(--ink2);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--rs);
+    background: var(--card);
+    transition: all 0.2s;
+  }
+
+  .radio-label:hover {
+    background: var(--gray-soft);
+  }
+
+  .radio-label input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+  }
+
+  textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--rs);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    padding: 12px 16px;
+    outline: none;
+    resize: vertical;
+  }
+
+  .standard-dropdown {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--rs);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    padding: 12px 16px;
+    margin-top: 8px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23757c94' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+  }
+  .standard-dropdown:focus {
+    border-color: var(--accent);
+  }
+  .standard-dropdown optgroup { font-weight: 700; color: var(--accent); }
+
+  /* Red Flag vs Miss distinction box */
+  .rf-vs-miss-box {
+    background: var(--gray-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--rs);
+    padding: 16px 18px;
+    margin: 12px 0 14px;
+  }
+  .rf-vs-miss-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .rf-vs-miss-row:last-of-type { margin-bottom: 0; }
+  .rf-vs-miss-tag {
+    flex-shrink: 0; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; padding: 4px 10px; border-radius: 6px; margin-top: 1px;
+  }
+  .tag-redflag { background: var(--red-soft); color: var(--red); }
+  .tag-miss { background: var(--amber-soft); color: var(--amber); }
+  .tag-slip { background: var(--blue-soft); color: var(--blue); }
+  .tag-note { background: var(--gray-soft); color: var(--gray); border: 1px solid var(--line); }
+  .rf-vs-miss-text { font-size: 13.5px; color: var(--ink2); line-height: 1.55; }
+  .rf-vs-miss-divider { height: 1px; background: var(--line); margin: 12px 0; }
+  .rf-vs-miss-note { font-size: 13px; color: var(--ink2); line-height: 1.55; background: var(--accent-soft); padding: 10px 12px; border-radius: 8px; }
+  .rf-vs-miss-note strong { color: var(--accent); }
+
+  /* Auto-populated Clarity Check panel */
+  .clarity-check-panel {
+    margin-top: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: var(--rs);
+    padding: 18px 20px;
+  }
+  .cc-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--accent); margin-bottom: 6px;
+  }
+  .cc-question {
+    font-family: var(--serif); font-size: 18px; font-weight: 600; font-style: italic;
+    color: var(--ink); line-height: 1.4; margin-bottom: 16px;
+  }
+  .cc-examples {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  @media (max-width: 880px) { .cc-examples { grid-template-columns: 1fr 1fr; } }
+  .cc-example-col { background: var(--card); border-radius: 8px; padding: 10px 12px; border: 1px solid var(--line); }
+  .cc-example-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; padding: 3px 8px; border-radius: 5px; margin-bottom: 8px;
+  }
+  .cc-example-list { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+  .cc-example-list li { margin-bottom: 6px; }
+  .cc-example-list li:last-child { margin-bottom: 0; }
+  .cc-example-empty { font-size: 12px; color: var(--ink3); font-style: italic; }
+  .cc-extra-note {
+    margin-top: 14px; font-size: 12.5px; color: var(--ink2); line-height: 1.55;
+    border-top: 1px solid var(--line); padding-top: 12px;
+  }
+  .cc-extra-note strong { color: var(--accent); }
+
+  .no-standard-note {
+    margin-top: 14px;
+    background: var(--gray-soft);
+    border-left: 3px solid var(--gray);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+  .no-standard-note strong { color: var(--ink); }
+
+  /* Resolution Path Tracking HUD */
+  .resolution-hud {
+    background: var(--gray-soft);
+    border-radius: var(--rs);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hud-title {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink2);
+    margin-bottom: 12px;
+  }
+
+  .hud-steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hud-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--ink3);
+    transition: color 0.2s;
+  }
+
+  .hud-step .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .hud-step.resolved {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hud-step.resolved .icon {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .hud-step.bypassed {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  /* Verdict Presentation Panel */
+  .verdict-panel {
+    border-radius: var(--r);
+    padding: 32px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .verdict-panel.state-redflag { background: var(--red-soft); border-color: var(--red); }
+  .verdict-panel.state-note { background: var(--gray-soft); border-color: var(--gray); }
+  .verdict-panel.state-miss { background: var(--red-soft); border-color: var(--red); }
+  .verdict-panel.state-slip { background: var(--blue-soft); border-color: var(--blue); }
+  .verdict-panel.state-exception { background: var(--accent-soft); border-color: var(--accent); }
+
+  .verdict-label { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; color: var(--ink2); margin-bottom: 6px; }
+  .verdict-title-text { font-family: var(--serif); font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+  
+  .verdict-panel.state-redflag .verdict-title-text { color: var(--red); }
+  .verdict-panel.state-note .verdict-title-text { color: var(--gray); }
+  .verdict-panel.state-miss .verdict-title-text { color: var(--red); }
+  .verdict-panel.state-slip .verdict-title-text { color: var(--blue); }
+  .verdict-panel.state-exception .verdict-title-text { color: var(--accent); }
+
+  .verdict-explanation { font-size: 14.5px; color: var(--ink2); max-width: 650px; margin: 0 auto 24px auto; }
+
+  /* Decision popup modal */
+  .decision-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 35, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 60px 20px 20px;
+    overflow-y: auto;
+    animation: modalFadeIn 0.18s ease-out;
+  }
+  .decision-modal.is-open { display: flex; }
+  @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modalSlideIn { from { transform: translateY(-12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .decision-modal-card {
+    background: var(--card);
+    border-radius: var(--r);
+    padding: 32px 36px 28px;
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.32), 0 4px 16px rgba(0,0,0,0.18);
+    border-top: 6px solid var(--accent);
+    animation: modalSlideIn 0.22s ease-out;
+    position: relative;
+  }
+  .decision-modal-card.state-redflag { border-top-color: var(--red); }
+  .decision-modal-card.state-note { border-top-color: var(--gray); }
+  .decision-modal-card.state-miss { border-top-color: var(--red); }
+  .decision-modal-card.state-slip { border-top-color: var(--blue); }
+  .decision-modal-card.state-exception { border-top-color: var(--accent); }
+
+  .decision-modal-close {
+    position: absolute;
+    top: 12px; right: 14px;
+    background: transparent;
+    border: none;
+    color: var(--ink3);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .decision-modal-close:hover { background: var(--gray-soft); color: var(--ink); }
+
+  .decision-modal-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--ink3);
+    margin-bottom: 8px;
+  }
+  .decision-modal-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .decision-modal-card.state-redflag .decision-modal-title { color: var(--red); }
+  .decision-modal-card.state-note .decision-modal-title { color: var(--gray); }
+  .decision-modal-card.state-miss .decision-modal-title { color: var(--red); }
+  .decision-modal-card.state-slip .decision-modal-title { color: var(--blue); }
+  .decision-modal-card.state-exception .decision-modal-title { color: var(--accent); }
+
+  .decision-modal-meta {
+    font-size: 13px;
+    color: var(--ink3);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .decision-modal-meta b { color: var(--ink2); font-weight: 600; }
+  .decision-modal-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink2);
+    margin: 0 0 22px;
+  }
+  .decision-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .decision-modal-actions .action-btn { max-width: none; width: auto; padding: 12px 22px; }
+  .action-btn-ghost {
+    background: transparent !important;
+    color: var(--ink2) !important;
+    border: 1px solid var(--line) !important;
+  }
+  .action-btn-ghost:hover { background: var(--gray-soft) !important; }
+
+  .action-btn {
+    background: var(--accent); color: #ffffff; border: none; padding: 14px 28px;
+    font-family: var(--sans); font-weight: 600; font-size: 15px; border-radius: var(--rs);
+    cursor: pointer; width: 100%; max-width: 320px; transition: background 0.2s;
+  }
+  .action-btn:hover { background: var(--accent-light); }
+
+  /* Sidebar styling */
+  .principles-sidebar { position: sticky; top: 40px; }
+  .principle-card { display: flex; flex-direction: column; gap: 20px; }
+  .principle-row { position: relative; padding-left: 20px; }
+  .principle-row::before { content: "→"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }
+  .principle-heading { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .principle-body { font-size: 13.5px; color: var(--ink2); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Wuduh Corporate Header -->
+  <header>
+    <div class="brand-meta">
+      <div class="wuduh-logo-container">
+        <img class="wuduh-logo-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAE4AQYDASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAcIBAUGCQMBAv/EAFMQAAEDAwICBgMJCwkECwAAAAEAAgMEBREGBxIhCBMxQVFhInGBFBUyQlJWkaGyFhcYNnJ0kpOV0dIjMzdXYnOCscEkNXWiJjRDU2Nks7TCw/D/xAAaAQEAAgMBAAAAAAAAAAAAAAAAAwQBAgUG/8QANREAAgICAQIDBgQEBwEAAAAAAAECAwQREiExBRNBFCIyUWGhUnGBwSNT0fAVMzQ1Q2KRsf/aAAwDAQACEQMRAD8AriiIvbHHCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIvvFR1ksfWRUk72fKbGSPpWTDaXc+CI4FpIcCCO0FFgyEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBZlltlZeLnBbqCLrJ5nYaO4eJPgAOaw1MOwVojZb629yMBlkk9zxE/FaAC7HrJH6K3hHk9FTNyfZqXZ6+h0Wj9v7JYYGSTwR19djLp5m5DT/AGWnkPX2rrwABgcgv1FcSS7HiLbrLpcpvbNVf9PWa+QOiudBDMSMCThxI31OHMKC9w9G1Ola5rmvdPb5yepmI5g/Jd5/5/SBYlabWtpjvemK63vYHPdEXRH5Mg5tP0/UStLIKS+pd8Pz549iTfuvuisqIipntQiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCnbYudkuiTE0jihqntcPWAf9VBK7baLVEWn72+lrZOChrcNe89kbx8Fx8uZB9ee5SVS1I53itErsZqPddSfUX40hzQ5pBBGQR3r9Vw8UF86qZlPTS1EpxHEwvcfAAZK+ijvebVMNus8lipZQ6trG8Moaf5qI9ufN3ZjwJ8liUuK2T41Er7VXH1IQJySURFQPfhERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEXYbWbcan3Hvfvdp+kHVR4NVWS5bBTtPe53ie5oyT4ciRcja/o8aC0dDFU3CjZqK6tALqmujDo2u/sRc2j1niPmqmTm1Y/R9X8iWumU+xTbSG4V709EylJbXUTeTYZicsHg13aPVzHku2i3ithjzLZ6xknyWyNcPp5f5Kbel9tTT3vR7NU6Zs8DLraiXVTKWENdUU2PS5NHpFhAI8uLyVLVNiZvn18onPyvCceU9zj1+nQknUG7dzqonQ2iijoA7l1r3dY/wBnIAfWo5qJpqmd89RK+WWRxc973Zc4+JJU6dD/AGy+63WJ1Nerc2ewWrPC2dmY6ioI9FmDycG54j58IParW672q0FrSjMF707Sdbw8LKqmYIZ4/DD28zjwOR5Ktk+Jxqs4S6lvE8Orqh/DWv7+Z5topl312Dv+3jZLxbJJLzp0HnUNZiWmz2CVo7u7jHLxDcgKGlaqthbHlB7RtKLi9MIiKQ1CIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAuv2i0FdNxtaUunrbmKM/ytXUluW08II4nnxPMADvJHrXIK+3RI0FHo/a+mudTCG3W+tbWVDiPSbER/JR+oNPFjxefBVM3J9nq2u77EtNfOWiR9DaUsmi9NU2n7BRtpqOAdva+V/e95+M4959nIABbxEXlZScntnTS0FHt72T2svN3ddq/RtC6re7jeYnyQse7vJYxwaSe/I5rhd2uk1prSlfPZ9NUX3Q3GFxZLKJeClicO0cQBLyO/h5f2lDdX0rNy5Zy+Gk09Tx55RtpJHDHmTISr9GFlNcodP10QTur7PqXWtVuoLTbobda6KnoqOBvDFBBGGMYPAAcgspVM0P0t6z3VHBrTTdO6Bxw6qtjnNcwePVvJ4vY4K0Glr/AGfVFipr3Ya+KuoKlvFHLGfpBB5gjsIPMKvfjW0v30bwsjP4TYTxRTwvgnjZLFI0sex7QWuaRggg9oKo90qdmxoO6jUunYHfc3XS8Lohz9xTHnwfkHnwnu7PDN5Fq9W2G26o01X6fu8Imoq6F0Mre8Z7HDwcDgg9xAW2Jkyx57Xb1FtanHR5dItzrjTtdpLV1z03cR/tNvqHQucBgPA5tePJzSHDyK0y9WmpLaOW1oIiLICIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA3u3dj+6XXlisBB4K+vhgkI7mOeA4+xuSvTqJjIo2xRsaxjAGta0YAA7AF579FSFk+/wDpZjxkCWd/tbTyuH1gL0KXA8Xk/MjH6F7FXuthQR0ydxKnSOiKfT1oqHQXO+8bHysOHRUzccZB7i4kNB8OLvCndUd6cdVNPvLBTyE9XTWmFkY7sF8jifpP1Kt4dUrL0n6dSS+TjB6IIREXqDmhTJ0UNyKrRe4VNZ6qoPvHepm09RG93oxSuOI5R4HOAT8k8+wYhtfsb3xyNkjcWvaQWkdoI71HbXG2DhL1NoycXtHqwixrVNJUWukqJcdZLAx78DvLQSsleNfQ6xTHp36fjoNwLPqGKMMF1oXRykfGkhcAXH/A+Mf4VXRW66f7WGw6TeQOsFVUhp78FrM/5BVFXqvD5OWPHZzb1qxhERXCEIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIDu+j7dY7NvVpSuldws98WQOcTgAS5iyfL016PLyoikfFKyWJ7mSMcHNc04II7CF6V7Q6vg11t3aNSRPYZqiANqmN/7OdvoyNx3ekCR5EHvXE8Xqe42foXMWXeJ1iqf08tIVBqrLrimic+ARe91YQOTCHOfE4+vieM+TR3q2C1+pLLbNRWKrsl5pI6ugrIzHNE/scPX2gg4II5ggELmYt/kWqZZshzjo8tkUub/7JXfbWtNwoTNctNzOxFV8HpU5J5Ry47D2YdyB8jyUR4K9XVbG2PKD2jlyi4vTC6/ZvR9Trrce0aehjLoZZxJVvxkRwMPFI4+wYHmQO9c/p6zXTUF7pbLZqOWsr6uQRwwxjm4/6ADmSeQAJKv70fdprfthppzJHR1d9rQ11fVtHIY7Imd/APpJ5nuAq5uWqIf9n2JaanN/Qk0AAYAwAiL8keyON0kj2sY0Euc44AA7SSvLHSKhdPu8Mm1JpiwscOKkpJqp4B/717Wtz+qP0qsi7ffXV7dcbp3q/wADy6jfN1NH/cxjgYfLiA4seLiuIXrsSt1Uxizl2y5TbCIisEYREQBERAEREAREQBERAEREAREQBERAEREAREQBTh0S91Y9DapfYL3UdXYLvIA6Rx9GlqOxsh8GkYa7/CfiqD0Ud1UbYOEuzNoScXtHqyCCAQcgr8ccKpXRk6QMVvp6LROuajhpmYioLpI/lEOQbFLn4o7A/u5A8uYtXV1DWxcTXAgjIIPIryt+NOmfGR0Y2xlHaMe9CirKGehr6eGppZ2GOWGVocx7TyIIPIhU/wB49g6q33X3foSmmuFvqZQ33C30paZzjgAfKZk9vaO/lzVl75c5HTCCAOfI88LWt5knwXR6ZtL6CDrqsh9W8el3hg8B/qVcqsliR5b7+nzKPN5NnCPZepH/AEeNnbftrZvdta2Kq1JWRgVVQBkQN7eqjPh4n4xHgAFLKIufbbK2TlJ9ToxiorSCrl0xd2YrHZJtAWKpBu1wjxcZI3f9Wp3D4Hk547u5pPygV1nSS3kpNt7L72Wp8VRqetjJp4jhzaZh5dc8fZb3keAKodcq2ruVwqLhX1MtTV1EjpZppXcTpHk5JJ7ySun4dhObVs+3oV8i7S4o+CIi75RCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgC2mnNO3/AFJVupLBZbhdZ2jL2UlO6UtHieEHA8yv50rZqrUWpbZYaLAqbhVR00Zd2NL3BuT5DOSvSbb3R9k0Npel0/YqVsUELR1kmBxzyY9KR573H6uwYAAVLNzVjJJLbZNTT5h5wal0rqbTMjGahsFztRk+AaumfGH/AJJIwfYtMvUnUNltOobRPaL3b6evoahvDJBMziafPyI7iOY7lV3c7ooVDZpa/b66sfESXe91e/Dm+TJcYPkHAebioMfxSufSzo/sb2Y0o9Y9SrCLtr7tLuXZZnRV2iL2eE8309K6oZ+nHxN+tYNHt1r+skDKbRGpJCfC2TYHrPDgLoq2DW1JEHGXyOXHarHdGjd68U89HoW8tqrnRTOENvkY0yTUx7mYHN0f1tHlyHPaH6Mu49+njfd6en07Rk5dJVyB8uP7MbCTnycWq1m0W0mk9taI+9MDqq5SN4Z7jUgGV472t7mN8h5ZJxlc/NzKFDj8T/v1JIUTk/kdPYrHFRSmsnxJVO7D3RjwHn5rcoi8/Ocpvci/XXGuPGKCjzfbdC2bZaTdWy9XU3eqDmW6jJ/nH973d4Y3IJPfyHaVtd19wLFtzpaW93mUOkOWUlI12JKmTHJrfAeLuwD2A+e+42sr1rvVVVqG+z9ZUTHDI2/AgjHwY2DuaPrOSeZKvYGE75cpfCvuRX3cFpdzWajvVz1FfKu93mrkq6+skMk0rzzJPh4ADAAHIAABa9EXpUklpHPCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA6LbK/RaY3CsGoKhpdBQV8U0wAyerDhxY8+HK9MaCrpa+hgrqKojqKWojbJDLG7ia9pGQQe8ELysUmbO71av23kZS0kwuVl4syW2pceAZPMxu7Yz6sjxBXO8QwnkJSh3RYouUOj7HoaijLbHfHQOuo4oaa6Mtd0fgGgr3COQu8GO+C/2HPiApNXnZ1yrepLTL8ZKS2giItDIRFotXaw0vpGiNXqS+0NsjxlomlAe/8lg9Jx8gCsqLk9IN67m9XAbx7r6Z2ztBmucwqrnK0mkt0Tx1sp8T8hni4+zJ5KDd2OlW+WOW27d0Loc5abpWxji9ccXYPW/9FVhu9yuF3uU9yutbPW1lQ7jlnnkL3vPiSV1sXwuUnyt6L5FWzJS6RN9uXrrUG4GpZb5f6rrJD6MEDMiKnjzyYwdw8+0nmcrl0Rd6MVFaXYottvbCIiyAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiALs9Jbq7iaVjZFZNW3KCBnJkEsgmiaPAMkDmj2BcYi1lCM1qS2ZTa7E52/pT7oUrA2dtiriPjT0TgT+g9oX2qulbuZM0iOi05Tkjtjo5CR+lIVAyKD2Oj8CN/Nn8yS9Rb8br3yN0VRq6qpIj8ShjZTEf4mAO+tR1W1dVXVT6qtqZqmokOXyzSF73HxJPMr4opoVwh8K0aOTfdhERbmAiKYNkJNPR2GqMz6RlwEp64zFod1eBjGfi9vt7e5bwjyeirl5Ps1XmcdkPot3rt1rfq64uswjFCZf5Pq/gZwOLh8uLOO7HYtItWtMnrlzipa1sIiLBuEREAREQBERAEREAREQBERAEREAWZY7Vcr5dqa02iimra6qeGQwRNy55//cyewAZKw1InR93DottNduv9faHXKCWkfTOEbgJIuItPGzPLPo47uRPNaWSlGDcVtmYpN9SWtF9Ei5VNHHU6t1NFb5XDJpKKHrnN8jISBn1AjzWfqXohgUb5NN6wc+paPQhr6XDHnwL2HLf0So13R6RGvNV3WQ2W5VWm7U04gp6KXglI+U+UYcSfAYA8O8422u/+4Glr5TzXO+Vt+tZeBVUtdKZnOZ3lj3ek1wHZzxntBXO8vOa58lv5FjlT20R/rbSt+0bqCax6it8lFWxc+F3NsjT2PY4cnNOO0eY7QVnbZ6C1FuFqJtl07StkkDeOeeUlsNOz5T3YOPIDJPcFbzpb6YtmsdmRq2haySqtccddSztbzkp38PG3PhwuD/W0eJX06Kdpt2jdgBqaeMCWtjnuVbIB6RjjLg1ufAMZnHi4+KPxB+z80ve3r9R5H8TXocfbuiDbRQtFx1rVvqyOZgomtjB8MFxJ+kKKN69gdTbc0Dr1DVxXuxtcGyVUURjkgJOB1keTgEnHECRntxkZ1Gq98ty77qCa6RapuNridITDSUU5iiibnk3AxxY8XZJVtOj1qio3U2Vk+6psdZM589sr3cIaKhvCOZA5AlkgzjvGVHZZlYyVlkk16o2jGqz3YrRQFFl3qidbbxW257uJ1LUSQE47S1xb/osRdhPZUCIiAIiIAu+2r2k1huTSV9XpyGkFPREMkkqZurD3kZDG8jk49QGRzXAq5nQJ/o6v3/F//pjVXNulTU5x7ktMFOWmRlt10W9ZX6EVep6yHTVOSQIns6+odjv4AQ1o9bs+S7yu6INodSkUOta6OoxydNRMewn1BwP1rU9JLpCX2j1PW6Q0NVCghoJDBWXBrQ6WSVvJ7GZyGtacgntJBwQO2HdPb2bo2W5trotY3Osw7Loa6Y1ETx4Fr84HqwfAhVIxzbY81JL6ErdMXrWz+N3tpNWbaVbPfmCOpt0zuGC4U2XQvPyTkZY7Hce3ngnBXDW6iq7jX09BQU0tTV1EjYoYYmlz5HuOA0AdpJXoJoy9WLfbZib3fRsjZXRvpK6D4XuaoaAeJpPgSx7T5jPeoN6FmiWxbo6nrrpC19Xpoe42NI+BO972OcPMCJ4/xLavOkqpuxe9ExKlclx7MyNEdEmtqrbHVau1L731MjQTR0UIlMfk6QnGfEAEeZWLuB0TrvbbbLXaQvzbxJE0uNFUwiGV4Hcx4Ja53kQ31r+ulXvPq2j3BqtIaXu1RaKK2NYyeWldwSzyuaHH0xzDQHAYGOYJOeWN70ON1dVam1PcNJ6nuk10jFEaulnqCDKxzXta5nF2uBD88844fNQueZGvz3Ja76+htqpy4aKmTxSwTyQTxviljcWPY9uHNcDggg9hBX8KZ+mXYaayb2VU1LG2Nl1o4q97WjA43FzHH2mMk+ZKhhdWmxWQU16laUeMmgiIpDUIiIAiIgCIiAIiIAsu1Wy5XarFHarfV19SRkQ00LpXkfktBKxFf/Slt0rsLsuLpX0p62GCKS5TQxh09VUPIHCMkZAc7AGcADPiVVysnyEkltvsiWqvnv5IpX97Tcf5gar/AGPUfwJ97Tcf5gar/Y9R/ArN/hd6W+ad5/WxfvT8LvS3zTvP62L96re05f8AK+5v5dX4jt7xTVVL0RZaO4U81PVQaOEc0MzCx8b20oBa5p5ggjsK1/RduFu1l0d4dPSS+nTQ1FrrWNPpNa8u4T7WPHPxB8FHW4XSf05qXQt809T6ausE1yoZqVkkkkZawvYWgnBzjmoC2y3B1Nt3fTdtN1bY3SANqKeVvFDUNHMNe3l7CCCMnB5lV68K2yqSktPe0SSujGS11Wjf602N3L03dpqMaXuN2p2vIiqrdA6oZK3udhmXN9TgCrQ9DCyXqwbVV1FfbRcLVVOvM0jYa2mfC8sMUIDg1wBxkEZ8iuS0f0rX3iop7ZLt7cKu5zHhZFbKjrjK7GTwsLQR38sn1qwGjL3W33T8d1uVhrbBI9zv9krXN61rR8ZwB9HPPkeaizb8h18LYpG1MIctxZQTXG3W4NRrW+VFPoXVE0MtxqHxyMtM7mvaZHEEENwQR3rT/e03H/q/1X+x6j+BWgq+lvpKGqmhj0zd5mMe5rZGyR4eAcBw59h7V8vwu9K/NO9frYv3q5HIy0teWROurfxFZPvabj/1f6r/AGPUfwJ97Tcf+r/Vf7HqP4FZv8LvSvzTvX62L96fhd6V+ad6/WxfvWfacv8Alfcx5dX4isn3tNx/6v8AVf7HqP4E+9puP/V/qv8AY9R/ArN/hd6V+ad6/WxfvT8LvSvzTvX62L96e05f8r7jy6vxFZPvabj/ANX+q/2PUfwK2fQnsF90/oK9U1+stytM8l044462lfA5zeqYOIB4BIyCM+S0/wCF3pX5p3r9bF+9Pwu9K/NO9frYv3qDIllX18HXokrVUJb5EDbnbea/rNytUVdJofU1RTz3irkilitU7mSMdM8hzSG4IIIIIXO/e03H+YGq/wBj1H8Cs3+F3pX5p3r9bF+9Pwu9K/NO9frYv3qaN+XFJeX9zRwqb+I3PQr0xqTTWhbwzUNprbWaq4CSCCriMUhAjaC7gdggZwOY54Wg6OOprbD0i9zbG2Zg997jNUUpzykdDPLxBviSJHO9TSue3B6WNTcLJPQaP0/LbaqdhZ7uqpg50IPLLGNGOLwJPLwKrVbLlX2y6wXW31k1NXU8olinjcQ9jwchwPitK8Sy7zJWrTkZlbGPFR66LH9KfZXV1buBW6w0vaprvQ3IMknhpgHSwStaGkcHa4O4Q7IB5kg45Z+HQ70bq+w7uyVt80rfLXS+9k0fX1lBLDHxF0eG8TmgZODy8llaK6W92pKKOm1ZpqG5SsABq6ObqHPx3ujILST5Fo8lYLa7X1y1uHzy6HvlhoepEsVVcA1jZiSMBjfhEEEnixjl5qG6zJqpddkVrWt7N4RrlPlFlYunj/S9av8AgEP/ALioVflPPTmrIKrealgieHPpLNBDMAfguMksmD/he0+1QMuphf6eH5Fa742ERFZIwiIgCIiAIiIAiIgCv/YKvTe/uxwt9TVlks8Ecdc2Jw62kqmYPFg93E3I+U0+vFAF3NDaNeaFt8erLVcKi1uLW8bqSocyRjXYwHgciCSOXPzVXKxXek4vTj1TMxyYUySm/i6G5352ZuW1TrfPNeKe60Ne57IpWRGJ7XNwSHMJPaDyIJ7D2csxat/rPWeqdZVUFTqe91d0kp2lsPXOHDGDjPC0AAZwMnHPAytApqVNQSse2Zm4t+72CIikNTsdm9dz7ca7ptTQ2+K4CON8UtO9/AXMeMHhdg8J7OeD4d6lDdbpPX7Ven6mxWCyssFPVsMVTOakzTvYRgtaeFoZkcicE47CFCGmrJXagurLbb2sMzgXFzzhrWjtJPgv71TYLhpy6G33ER9YWB7HxnLXtORkdngVDPFrnJWSjtowslRl5Sl176NUiIpjIREQBERAEXTaX0PfNRWua40Ap2wxuLWiV5aZHDGQ3l59pwFzT2uY9zHtLXNOCCOYKy00RwthOTjF7a7n4iIsEgRF1122/vVt0s2/TSU5j4GySQNJ442uxjPLGefMdyyk32IrLq62lN632OSjcWPa9uOJpBGRlWdn6Xl1NhbDT6NpGXbg4TUPrHOh4sfC6sNB9nF7VWFFBdj13a5reixGyUOzM/Ud5ueor7WXu8VT6qvrJTLPK7tc4+XYABgADkAAAsBEUySS0jQIiIAiIgCIiAIiIAiIgCsTub/Rzcv7hn2mquysPueS3be5H/wYx/ztU9XaRxPFf8+j8/3RXhbvTOlb5qIuNsoy6Jpw6Z54YwfDJ7T5DJWFYLe67XuitrHcJqZmxl3yQTzPsGSrAaku1t0NpWN8NKDHFiGmp2nHE7BPM+wkn961hBS6vsWc/NnQ411LcpEU121mqqaAyxso6ogZLIZvS/5gFxdTBNTVD6epifDNGeF7HtIc0+BBUq6d3bnqLtFT3egp4qWV4Z1sJOY89hOScjx7Fsd87BT1FkF/ijDaqlc1krgPhxuOBnzBI+krLhFrcSCnNyKro1ZMV73Zo5bYX8c6j8xf9ti+/SA/GWg/M/8A5uWPsMca0n86F/22L77/AOfunofD3EPtuWf+I1f+6L8iOEU+7jWu3xbY1EEdLG1lJDGYMNGWEOaMj1jt8VASjnDi9F/CzFlwc0taej9jY+SRscbHPe44a1oySfUvxzS1xa4EOBwQRzCkfYGGJ+pa2Z7A58dJ6BPxcuGcLD3yhii1xxxsDXS0sb3kfGdlwz9AH0Jw93kYWZvKePr03s4RF12i9AXjUkIq+JlFQk4E8rSS/wDJb3+vkF18uzcPU/yV+k63Ha6mHCf+ZZVcmtpGLfEsaqXCUup0Gyn4hU/99L9pQbe/99V35xJ9oqw23lkqtPabZa6x8T5I5Xu4oyS0gnIPNcxtVY7TXUt6ra6gp6qZ9xlhzNGH4YADgZ7M8R+pSyg2oo4+PmQptvu7ra+7ZCqLY6opYaHUtzoqcFsMFXLHGD3NDiAFi22FtTcaaneSGyysYSO3BICr666PRqaceXofBWJ13/RpX/mbf9Fz28GnLLRaMbU0Nup6WWmlY1joow0lpOCCe/tzz711uobdUXbRM1tpSwTVFM1jC84aDy7VYhBx2jzeZmQyPJtXRKT/AGK1IpbpNnGdSDVX13WkcxFT+iPaTz+pc3rDba8WKmfW00rbjSRjL3Rs4XsHiW8+XmCVE65Jb0divxPFslwjPr+pxCIijL4REQBERAEREAREQBERAFYXdg422uRHyIf/AFWKvSsRY5aTWm3jIHyD/aKbqJ8czHK0AE49YDh5YU1XVNHE8X9ydVr7RfX7f0IM0hcY7Vqe3XCX+ahna6TybnBP0Eqc9ytOv1VppsVDKw1ETxPT8/Rk5EcOfMHkfUoP1Fpm82KrfBX0UoaDhszWkxvHiHdns7VJOy9z1M5otlXQTS2qNp6uplBb1Pg0E/CHkOz1LNb7xY8SjyUcqmS3H7nDaN0dcr1qM2+emlp4qWQe7XPbjqx8n8o9309ik/e+6Q0ejnW8uHX10jWsb38LXBxP1Ae1dRqS80NgtclwrD34ZG34cz+5oHeSoS1XadcX6/uqq+yVxllA6trIyY42doaHdgxnvPbnK2a4RaXdlam2WdfG63UYx7fVmXsTn7tn4HL3HJn9Jqyt/wAj7p6Ed/uIfbcuy2q0bLpmlnr7kWCvqGhpaHZELBzxnvJPM93IKLdz75FftXVFVTu46aFoghcPjNbnn6iSSPIrWS416ZPRNZHiLsr6qK7kx7kc9ubl+bt+01V1Vj2Nh1dt8I4ZWgV1GG8XaGSY7/U4fUoBuliu9srXUdbb6iOYHAHASHfkkciPUly3pjwWcYRnXJ6aZ3PR/P8A0guI/wDKD7YWbuFamXvd+1WyTPVTU8Zkx3saXucPoBW02U0xXWmnqrrcoXU8lU1rIonjDgwcySO7Jxy8lpbzqGkj3wpqsyN9z0rhRvfnkCWua4+xzz9CzrUEmRSm7M22dXXUX/7r+p1+5eqPuRslNT26GJtVPmOnaW+hExoGTjyyAB+5RPS7gatgrBU++8spzkxyNaWO8uHHL2YUj726crbvbaS42+J88lFxiSJgy4sdjmB34I7PPyUK01NUVNS2mp4JZZ3HhbGxpLifDCxbKSkTeFU488fk0m+u9lltG3yLUWnqa6Rs6t0gLZI854HjkR6u8eRC0Gzv+5rv/wAXn+yxZeh7f9yGgx75uDHxNfU1Az8Annw+vAA9a57Yi7MqaS60MjgKg1Jq+HxDwAceotH0hS76x2ciVS8u91/Cmv8A6yMtc/jnevz6b7ZWFYv990H5zH9oLr92NK3Kh1JV3SCllnoat5lEkbSeBx5ua7HZzyc+aw9t9KXK76gpKl9LLFQU8rZZZnsIaQ054RntJxjl2ZVdxfLR6WGTV7Kp8umv2JO3s/EKo/vovtLpn1sNu097vqSRDT0vWvwOeA3PLzXFb83CKDTFPbuIddVVAcG/2Ggkn6S1bzXX9Glf+ZN/0VjfvM8wquVFUX2cn+yIpu25uqauudNSVjaGAOzHDHE1wA8y4Ek/V5KSNrNYy6oop6W4MYK6mAL3NGGysPLix3HPaOzmFAakfYD8Z678yP22qGucuXc7viOFRHGk4xSaOe3Ps0Nj1jVU1MwMp5QJ4mjsaHdoHkCCB5LmVIO/f45U/wCYM+3Io+Wk1qTL2DNzx4Sl30ERFoWgiIgCIiAIiIAiIgC3ujdU3LS9cZ6JwkhkwJoH/AkH+h8CtEiym11RpZXGyLjNbTJ3tW6umaqEGtNTQSfGa+Ivb7C3OfoC+F83YsVLE4WuGor5seiS3q4/aTz+pQeil86Ry14JiqW+v5b/ALf3Orbrm5T6rp79c4IK73OT1VM7LY4s97PA+Zz9QXfs3gshg4n2y4tmx8AcBbn8riz9ShVFqrJIsXeG492uUe3yO31puPdb/TvoaWIW+ifye1juJ8g8HO5cvIfWuIRFq5OT2yzTRXRHjWtI6zQGt63S0roHR+6rfI7ifCXYLT8pp7j5d/1qU6Xc/SE0IkkrZ6dxH83JTvLh+iCPrUAIto2yitFTJ8LoyJc5dH9CWdZbrRy0slHpyKVr3gtNXKOEtH9hvj5ns8FEziXOLnEkk5JPeiLWUnLuWMbEqxo8a0SdobdF1BSR26/xS1EcYDY6mPm8DuDge319vrXYSblaMjY6dlZI+Qjm1lK8OPtIA+tQCi3VsktFS7wfGsly6r8jttw9f1WpWe4KOJ1JbQ7JYT6cpHYXY5AeX+fLHLWK61tlucVxt8vVzxHl3hw7wR3grCRaOTb2y7VjVVV+XFdCcLDuvYaqnaLqya31AHp4YZIyfIjn9I+lfW9bq6cpYHG3dfcJsei1sZjbnzLgCPYCoKRSedLRz/8ABcXly6/lvp/X7my1LfK/UF1kuNwkDpHcmtb8GNvc1o8FKurNb6XrtD1dtpbn1lVJTCNsfUSDLuXLJbhQwi0U2t/Ut3YNVvDfTj20F2u0F9tVgv1XVXaq9zxSUpja7q3Py7iacYaD3ArikWIvT2T30xurdcuzOx3cvVsv2poay1VPuiBtI2Mu6tzMODnkjDgD2ELjkRG9vYpqjTWq49kERFqShERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH//Z" alt="Wuduh">
+      </div>
+      <div class="header-titles">
+        <h1>Quality Check Engine</h1>
+        <p>The Clarity QA decision tool — run any case through the three gates.</p>
+      </div>
+    </div>
+    
+
+  </header>
+
+  <!-- Split Workspace Layout -->
+  <div class="workspace">
+    
+    <!-- LEFT PANEL: EVALUATION ENGINE -->
+    <main>
+      <div class="card">
+        
+        <div class="input-group" style="border-bottom:none; padding-bottom:0; margin-bottom:16px;">
+          <label>Target Playbook Context</label>
+          <div class="playbook-selector" style="margin-top:8px; margin-bottom:0;">
+            <button type="button" class="playbook-btn active" id="pb-frontend" onclick="togglePlaybook('Front-End')">Front-End Playbook</button>
+            <button type="button" class="playbook-btn" id="pb-backend" onclick="togglePlaybook('Back-End')">Back-End Playbook</button>
+          </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="input-group">
+          <label>Step 1: Does it meet a Red Flag condition?</label>
+          <div class="label-desc">
+            Harms the client/company, breaks a compliance/legal obligation, misleads the client about something they act on — or is a by-nature red flag (discrimination, abuse).
+          </div>
+          <div class="rf-vs-miss-box">
+            <div class="rf-vs-miss-row">
+              <span class="rf-vs-miss-tag tag-redflag">Red Flag</span>
+              <span class="rf-vs-miss-text">The damage is <strong>not recoverable</strong> — it has already reached, or unavoidably will reach, the client or company in a way no later step can fully contain. The call fails on its own, regardless of how good the rest was.</span>
+            </div>
+            <div class="rf-vs-miss-row">
+              <span class="rf-vs-miss-tag tag-miss">Miss</span>
+              <span class="rf-vs-miss-text">The standard was broken and it genuinely mattered — but the damage is <strong>recoverable</strong>: it's contained, correctable, or catchable before it causes the kind of harm a Red Flag describes. Heavy deduction and mandatory coaching, but the call itself still stands.</span>
+            </div>
+            <div class="rf-vs-miss-divider"></div>
+            <div class="rf-vs-miss-note"><strong>Recoverability is the line between the two.</strong> Ask: can this still be fixed, corrected, or caught downstream before it reaches the client/company as real harm? If yes — it's a Miss. If the harm already happened, can't be undone, or there's no realistic catch left — it's a Red Flag.</div>
+          </div>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="step1_redflag" value="yes" onchange="onRedFlagChange()"> <strong>Yes</strong> — Meets Red Flag condition (Full Stop. No Clarity Check needed)</label>
+            <label class="radio-label"><input type="radio" name="step1_redflag" value="no" checked onchange="onRedFlagChange()"> <strong>No</strong> — Advance to written standard mapping</label>
+          </div>
+        </div>
+
+        <!-- STEPS 2–5 GROUP — hidden entirely when Step 1 = Yes (Red Flag) -->
+        <div id="stepsAfterRedFlag">
+
+        <!-- STEP 2 -->
+        <div class="input-group">
+          <label>Step 2: Which written standard was broken?</label>
+          <div class="label-desc">Pick the standard the behaviour broke from the active playbook. If <strong>no</strong> standard applies, the finding is a Note at most — and the gap should be raised so the standard can be written. <em>(Principle: Escalate the unclear)</em></div>
+          <select id="standard_select" class="standard-dropdown" onchange="onStandardChange()">
+            <!-- populated by JS based on selected playbook -->
+          </select>
+
+          <!-- AUTO-POPULATED CLARITY CHECK PANEL -->
+          <div class="clarity-check-panel" id="clarityCheckPanel" style="display:none;">
+            <div class="cc-label">The Clarity Check for this standard</div>
+            <div class="cc-question" id="ccQuestion">—</div>
+
+            <div class="cc-examples">
+              <div class="cc-example-col">
+                <div class="cc-example-tag tag-redflag">Red Flag</div>
+                <ul id="ccRedFlagList" class="cc-example-list"></ul>
+              </div>
+              <div class="cc-example-col">
+                <div class="cc-example-tag tag-miss">Miss</div>
+                <ul id="ccMissList" class="cc-example-list"></ul>
+              </div>
+              <div class="cc-example-col">
+                <div class="cc-example-tag tag-slip">Slip</div>
+                <ul id="ccSlipList" class="cc-example-list"></ul>
+              </div>
+              <div class="cc-example-col">
+                <div class="cc-example-tag tag-note">Note</div>
+                <ul id="ccNoteList" class="cc-example-list"></ul>
+              </div>
+            </div>
+            <div class="cc-extra-note" id="ccExtraNote" style="display:none;"></div>
+          </div>
+
+          <!-- Shown only when "No written standard applies" is selected -->
+          <div class="no-standard-note" id="noStandardNote" style="display:none;">
+            No written standard applies to this behaviour. By the Playbook, that makes this a <strong>Note</strong> at most — feedback only, no deduction. Steps 3–5 don't apply: there's no standard to run a Clarity Check against, and no severity to anchor. If this case feels like it <em>should</em> be scored, that's a sign the Playbook has a gap — raise it so the standard can be written. <em>(Principle: Escalate the unclear)</em>
+          </div>
+        </div>
+
+        <!-- STEPS 3–5 GROUP — hidden when Step 2 = "No written standard applies" -->
+        <div id="stepsAfterStandard">
+
+        <!-- STEP 3 -->
+        <div class="input-group">
+          <label>Step 3: Run that standard's Clarity Check</label>
+          <div class="label-desc">Classify the finding strictly by realistic consequence and damage, not by how shocking or alarming the behavior looks. <strong>(Score the damage, not the drama)</strong>.</div>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="step3_tier" value="miss" checked onchange="runResolutionEngine()"> <strong>Miss</strong> — Direct standard failure or clear functional outcome risk</label>
+            <label class="radio-label"><input type="radio" name="step3_tier" value="slip" onchange="runResolutionEngine()"> <strong>Slip</strong> — Accidental drift with zero immediate compliance/operational risk</label>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="input-group" style="border-bottom:none; padding-bottom:0; margin-bottom:0;">
+          <label>Step 4: Is there a pre-approved exception?</label>
+          <div class="label-desc">A named, documented context carve-out clearing the finding. (Note: "It was obviously a slip" is context for anchoring metrics, not an exception).</div>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="step4_exception" value="yes" onchange="runResolutionEngine()"> <strong>Yes</strong> — Pre-approved corporate/process exception applies</label>
+            <label class="radio-label"><input type="radio" name="step4_exception" value="no" checked onchange="runResolutionEngine()"> <strong>No</strong> — Standard metrics apply</label>
+          </div>
+        </div>
+
+        </div><!-- /stepsAfterStandard -->
+        </div><!-- /stepsAfterRedFlag -->
+
+        <!-- SHOW DECISION BUTTON -->
+        <div style="margin-top: 24px; text-align: center;">
+          <button type="button" class="action-btn" id="showDecisionBtn" onclick="openDecisionModal()" style="background: var(--accent); color: #fff;">Show Decision</button>
+        </div>
+      </div>
+
+      <!-- Live Hierarchical Execution Tracker HUD -->
+      <div class="resolution-hud">
+        <div class="hud-title">Decision Evaluation Resolution Log</div>
+        <div class="hud-steps-container">
+          <div class="hud-step" id="hud1"><span class="icon">1</span> Step 1: Red Flag Evaluation</div>
+          <div class="hud-step" id="hud2"><span class="icon">2</span> Step 2: Playbook Written Standard Mapping</div>
+          <div class="hud-step" id="hud3"><span class="icon">3</span> Step 3: Run Consequence Clarity Check</div>
+          <div class="hud-step" id="hud4"><span class="icon">4</span> Step 4: Pre-approved Carve-out Verification</div>
+        </div>
+      </div>
+
+      <!-- Decision data source — feeds the popup modal. Not shown on page; the modal is the only visible decision surface. -->
+      <div class="verdict-panel state-valid" id="vPanel" style="display:none;" aria-hidden="true">
+        <div class="verdict-label" id="vLabel">Resolution Tier</div>
+        <div class="verdict-title-text" id="vTitle">Valid Interaction</div>
+        <p class="verdict-explanation" id="vDesc"></p>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: CORE FRAMEWORK PRINCIPLES -->
+    <aside class="principles-sidebar">
+      <div class="card">
+        <div class="card-title">Quality Principles</div>
+        <div class="principle-card">
+          
+          <div class="principle-row">
+            <div class="principle-heading">Score the damage, not the drama.</div>
+            <div class="principle-body">Judge a finding by what it realistically causes, not by how alarming it feels.</div>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle-heading">If you can't show it, you can't score it.</div>
+            <div class="principle-body">Every finding points to a moment in the call. We never assert what we can’t show.</div>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle-heading">We coach the person, we audit the call.</div>
+            <div class="principle-body">The score judges the call. The conversation after it builds the agent. Hard on the standard, generous with the human, because the point is to prevent the next error, not win the last one.</div>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle-heading">Small gaps are early gaps.</div>
+            <div class="principle-body">We chase the small inconsistency and the one-off odd case while they’re small. Every large quality failure was once a small one nobody flagged.</div>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle-heading">Escalate the unclear.</div>
+            <div class="principle-body">When a case genuinely doesn’t fit, we surface it, we don’t assume, average it out, or sit on it. Raising a gap is doing the job, not admitting we couldn’t.</div>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle-heading">Close the loop.</div>
+            <div class="principle-body">We follow through. An escalation without a resolution, a coaching note without a check-back, a gap found but never fixed, none of these count as done. We own things until they’re actually closed.</div>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle-heading">We hold ourselves to our own bar.</div>
+            <div class="principle-body">We expect to be wrong sometimes, we want our calls overturned when they should be. A Quality team that’s never wrong isn’t auditing, it’s defending.</div>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle-heading">Decide, then defend.</div>
+            <div class="principle-body">Make the decision yourself and stand behind it with the standard and the evidence.</div>
+          </div>
+
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- DECISION POPUP MODAL -->
+<div class="decision-modal" id="decisionModal" onclick="closeDecisionModalIfBackdrop(event)">
+  <div class="decision-modal-card" id="decisionModalCard">
+    <button type="button" class="decision-modal-close" onclick="closeDecisionModal()" aria-label="Close">×</button>
+    <div class="decision-modal-label" id="mLabel">Decision</div>
+    <div class="decision-modal-title" id="mTitle">—</div>
+    <div class="decision-modal-meta" id="mMeta"></div>
+    <p class="decision-modal-desc" id="mDesc"></p>
+    <div class="decision-modal-actions">
+      <button type="button" class="action-btn action-btn-ghost" onclick="closeDecisionModal()">Review &amp; Refine</button>
+      <button type="button" class="action-btn" onclick="finishDecision()">Finish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Playbook standards (mirrors Front-End and Back-End Audit Playbooks)
+  const FE_STANDARD_DETAIL = {
+    'Identity & Recording Disclosure': {
+      cc: 'Did the client end the call knowing who they were dealing with and that they were recorded — or were they misled about it, or told too late?',
+      redFlag: [
+        'Client was misled about who they deal with, or sensitive info came before the disclosure, or a joining party never got it'
+      ],
+      miss: [
+        'A required element was missing entirely, but nothing false was conveyed (no company name given; no agent name given)'
+      ],
+      slip: [
+        'Element present and correct but imprecise or late — a name slip on an already-established correct name, company named mid-call not at open'
+      ],
+      note: null
+    },
+    'Authentication': {
+      cc: 'Was the right person fully verified before anything account-specific was said or done — with factors that were genuinely theirs and not already revealed on the call?',
+      redFlag: [
+        'Authentication did not happen, was incomplete (e.g. one of two factors), used a disclosed factor, or info/action came before it was complete'
+      ],
+      miss: [
+        'A required additional detail was not captured but core authentication was fully completed'
+      ],
+      slip: [],
+      note: ' “Fully complete” is the whole test — partial authentication is treated as no authentication. If a factor was spoken aloud earlier by anyone, it is invalid.'
+    },
+    'Call Handling': {
+      cc: 'Did poor call mechanics cost the client real time, clarity, or respect — beyond a brief, recoverable lapse?',
+      redFlag: [
+        'Client held after explicitly refusing, or the agent stayed on the line well past a clean transfer'
+      ],
+      miss: [
+        'A mechanics failure with real cost — long unrefreshed hold, extended dead air, no permission to hold, no welcome/closing on a call that needed it (or Slip, depending on impact)'
+      ],
+      slip: [
+        'A brief, recoverable lapse — short silence, a missed thank-you'
+      ],
+      note: null
+    },
+    'Effective Opening': {
+      cc: 'Did the client understand who was calling and why — or were they left confused or misled about the purpose?',
+      redFlag: [
+        'The stated reason was misleading, or purpose-bearing information was given before authentication'
+      ],
+      miss: [
+        'The opening was unclear or the purpose was muddled enough to confuse the client (or Slip, depending on impact)'
+      ],
+      slip: [
+        'A slightly weak or incomplete opening with no real confusion'
+      ],
+      note: null
+    },
+    'Active Listening & Empathy': {
+      cc: 'Did the agent actually hear and respond to the client’s situation — or miss, ignore, or talk over something that mattered to the client?',
+      redFlag: [
+        'A missed or ignored cue that led to real client harm or a wrong outcome'
+      ],
+      miss: [
+        'The agent talked past a genuine concern, or missed something that affected the client’s experience or understanding (or Slip, depending on impact)'
+      ],
+      slip: [
+        'A small lapse in acknowledgement with no real effect'
+      ],
+      note: null
+    },
+    'Communication Conduct': {
+      cc: 'Did the agent’s conduct or delivery harm, demean, or genuinely confuse the client — or fall short of professional polish without causing harm?',
+      redFlag: [
+        'Conduct that harms or demeans — inappropriate language, aggressive interruption, high-severity unprofessionalism, wrong language with the client, mishandling client profanity'
+      ],
+      miss: [
+        'A real but non-harmful shortfall — jargon, filler/hesitant language, flat tone, repeated misgendering after being corrected, low-severity unprofessionalism (or Slip, depending on impact)'
+      ],
+      slip: [
+        'A minor delivery slip — an unmuted cough, a single filler'
+      ],
+      note: null
+    },
+    'Answering the Question': {
+      cc: 'Did the client get a correct, complete answer to what they actually asked — or were they left with a wrong answer or no answer?',
+      redFlag: [
+        'A wrong answer the client could act on, or a critical question left unanswered'
+      ],
+      miss: [
+        'An incomplete or partially-correct answer that left the client needing to ask again (or Slip, depending on impact)'
+      ],
+      slip: [
+        'A minor gap the client could easily resolve, or a slightly indirect answer'
+      ],
+      note: null
+    },
+    'Information Accuracy': {
+      cc: 'Could the client or a later reader reasonably act on, or rely on, the wrong information — or did the surrounding context make it obviously wrong?',
+      redFlag: [
+        'The information could be acted or relied on — wrong material figure, wrong process, misstated document purpose, a graduation/payment status that changes decisions'
+      ],
+      miss: [
+        'A real but bounded error with limited reliance — a figure off within a small acceptable range, a timeline slightly off, an incomplete-but-correct answer'
+      ],
+      slip: [
+        'An obvious error the rest of the record makes obvious, or an immaterial rounding nobody would act on'
+      ],
+      note: null
+    },
+    'Documentation & File Integrity': {
+      cc: 'If someone else opened this file with no other context, would the record let them act correctly — and can we confirm what the agent claims actually happened?',
+      redFlag: [
+        'A wrong entry that drives an action (wrong date/amount in a task, urgent summons logged as regular, wrong document uploaded, template for the wrong company), or no note at all'
+      ],
+      miss: [
+        'Work was done correctly; only the record or system state lags (task not marked complete, missing call log, a non-action field blank) (or Slip, depending on impact)'
+      ],
+      slip: [],
+      note: null
+    },
+    'Policies & Procedures': {
+      cc: 'Did the procedure breach create real exposure or a wrong outcome for the client or the file — or was it a contained deviation with no real effect?',
+      redFlag: [
+        'A procedure breach that creates client/company exposure, a compliance issue, or acts against a forbidden status (e.g. a payment/POA action a status prohibits)'
+      ],
+      miss: [
+        'A procedure not followed with real but recoverable impact'
+      ],
+      slip: [
+        'A contained deviation from process with little or no effect'
+      ],
+      note: null
+    },
+    'Correspondence (non-call work)': {
+      cc: 'Does the file end up correct and actionable for whoever touches it next — right document, right place, right people notified, in time?',
+      redFlag: [
+        'Document not uploaded, wrong document, wrong file, irrelevant/wrong-language response, required action-tag missing, or a legal matter/threat not escalated'
+      ],
+      miss: [
+        'An oversight tag/task missing, wrong document type notated, or resolution late'
+      ],
+      slip: [
+        'A few pages missed on an upload (low severity), or a needed canned response not used'
+      ],
+      note: null
+    },
+  };
+
+  const BE_STANDARD_DETAIL = {
+    'Identity & Recording Disclosure': {
+      cc: 'Did the other party end the call knowing who they were dealing with and that they were recorded — or were they misled about it, or told too late?',
+      redFlag: [
+        'The other party was misled about who they deal with, or sensitive info came before the disclosure, or a joining party never got it'
+      ],
+      miss: [
+        'A required element was missing entirely, but nothing false was conveyed (no company name given; no agent name given)'
+      ],
+      slip: [
+        'Element present and correct but imprecise or late — a name slip on an already-established correct name, company named mid-call not at open'
+      ],
+      note: null
+    },
+    'Authentication': {
+      cc: 'Was the right person fully verified before anything account-specific was said or done — with factors that were genuinely theirs and not already revealed on the call?',
+      redFlag: [
+        'Authentication did not happen, was incomplete (e.g. one of two factors), used a disclosed factor, or info/action came before it was complete'
+      ],
+      miss: [
+        'A required additional detail was not captured but core authentication was fully completed'
+      ],
+      slip: [],
+      note: ' “Fully complete” is the whole test — partial authentication is treated as no authentication. If a factor was spoken aloud earlier by anyone, it is invalid.'
+    },
+    'Call Handling': {
+      cc: 'Did poor call mechanics cost the other party real time, clarity, or respect — beyond a brief, recoverable lapse?',
+      redFlag: [
+        'The other party was held after explicitly refusing, or the agent stayed on the line well past a clean transfer'
+      ],
+      miss: [
+        'A mechanics failure with real cost — long unrefreshed hold, extended dead air, no permission to hold, no welcome/closing on a call that needed it (or Slip, depending on impact)'
+      ],
+      slip: [
+        'A brief, recoverable lapse — short silence, a missed thank-you'
+      ],
+      note: null
+    },
+    'Communication Conduct': {
+      cc: 'Did the agent’s conduct or delivery harm, demean, or genuinely confuse the other party — or fall short of professional polish without causing harm?',
+      redFlag: [
+        'Conduct that harms or demeans — inappropriate language, aggressive interruption, high-severity unprofessionalism, wrong language with the other party, mishandling profanity from them'
+      ],
+      miss: [
+        'A real but non-harmful shortfall — jargon, filler/hesitant language, flat tone, repeated misgendering after being corrected, low-severity unprofessionalism (or Slip, depending on impact)'
+      ],
+      slip: [
+        'A minor delivery slip — an unmuted cough, a single filler'
+      ],
+      note: null
+    },
+    'Information Accuracy': {
+      cc: 'Could the client or a later reader reasonably act on, or rely on, the wrong information — or did the surrounding context make it obviously wrong?',
+      redFlag: [
+        'The information could be acted or relied on — wrong material figure, wrong process, misstated document purpose, a graduation/payment status that changes decisions'
+      ],
+      miss: [
+        'A real but bounded error with limited reliance — a figure off within a small acceptable range, a timeline slightly off, an incomplete-but-correct answer'
+      ],
+      slip: [
+        'A obvious error the rest of the record makes obvious, or an immaterial rounding nobody would act on'
+      ],
+      note: null
+    },
+    'Offer & Settlement Handling': {
+      cc: 'Does the submitted offer/settlement match what the file and the client’s authorization actually support — or would acting on it lock the client into the wrong terms?',
+      redFlag: [
+        'Wrong settlement amount, an offer outside approved limits, funds applied to the wrong account, or an incorrect settlement letter that the client or creditor could act on'
+      ],
+      miss: [
+        'A bounded error inside tolerance, or a submission detail off without changing what the client is committed to'
+      ],
+      slip: [
+        'A cosmetic or obvious slip in the submission that the surrounding record exposes'
+      ],
+      note: null
+    },
+    'Authorization & Process Adherence': {
+      cc: 'Did the client knowingly authorize this specific action with the facts in front of them — and was the procedure that protects them actually followed?',
+      redFlag: [
+        'Action taken without proper authorization or required signed document, authorization bundled/assumed rather than explicit, or a procedure breach that significantly impacts the client'
+      ],
+      miss: [
+        'A procedure was not followed but the client experienced only minor or no impact, or an invalid task was created without wrong information (or Slip, depending on impact)'
+      ],
+      slip: [],
+      note: null
+    },
+    'Risk & Status Handling': {
+      cc: 'Was the file’s real risk caught and moved within its window — or did inaction or a wrong status leave the client exposed?',
+      redFlag: [
+        'A required risk tag/status was not raised within its window, a wrong status was set on a non-workable file, or a payment/POA action was taken on a status that forbids it'
+      ],
+      miss: [
+        'The risk was acted on but late, or a status was imperfect without leaving the client exposed'
+      ],
+      slip: [
+        'An obvious status slip the record exposes, with no exposure created'
+      ],
+      note: null
+    },
+    'Documentation & File Integrity': {
+      cc: 'If someone else opened this file with no other context, would the record let them act correctly — and can we confirm what the agent claims actually happened?',
+      redFlag: [
+        'A wrong entry that drives an action (wrong date/amount in a task, urgent summons logged as regular, wrong document uploaded, template for the wrong company), or no note at all'
+      ],
+      miss: [
+        'Work was done correctly; only the record or system state lags (task not marked complete, missing call log, a non-action field blank) (or Slip, depending on impact)'
+      ],
+      slip: [],
+      note: null
+    },
+    'Policies & Procedures': {
+      cc: 'Did the procedure breach create real exposure or a wrong outcome for the client or the file — or was it a contained deviation with no real effect?',
+      redFlag: [
+        'A procedure breach that creates client/company exposure, a compliance issue, or acts against a forbidden status (e.g. a payment/POA action a status prohibits)'
+      ],
+      miss: [
+        'A procedure not followed with real but recoverable impact'
+      ],
+      slip: [
+        'A contained deviation from process with little or no effect'
+      ],
+      note: null
+    },
+    'Disclosure Delivery': {
+      cc: 'Did the other party receive every key point of the disclosure they were owed, framed truthfully — or was a key part missing or distorted?',
+      redFlag: [
+        'A key point of a required disclosure was missing, or the wrong disclosure was given for the file’s actual state, or risk was given in a misleading way'
+      ],
+      miss: [
+        'The disclosure was given but a smaller part was incomplete, or framing was imperfect without materially misleading (or Slip, depending on impact)'
+      ],
+      slip: [],
+      note: null
+    },
+  };
+
+  const PLAYBOOK_STANDARDS = {
+    'Front-End': [
+      'Identity & Recording Disclosure',
+      'Authentication',
+      'Call Handling',
+      'Effective Opening',
+      'Active Listening & Empathy',
+      'Communication Conduct',
+      'Answering the Question',
+      'Information Accuracy',
+      'Documentation & File Integrity',
+      'Policies & Procedures',
+      'Correspondence (non-call work)'
+    ],
+    'Back-End': [
+      'Identity & Recording Disclosure',
+      'Authentication',
+      'Call Handling',
+      'Communication Conduct',
+      'Information Accuracy',
+      'Offer & Settlement Handling',
+      'Authorization & Process Adherence',
+      'Risk & Status Handling',
+      'Documentation & File Integrity',
+      'Policies & Procedures',
+      'Disclosure Delivery'
+    ]
+  };
+
+  let currentPlaybook = 'Front-End';
+
+  function populateStandardDropdown() {
+    const sel = document.getElementById('standard_select');
+    const list = PLAYBOOK_STANDARDS[currentPlaybook] || [];
+    sel.innerHTML = '';
+    list.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = s;
+      opt.textContent = `Standard ${i+1} — ${s}`;
+      sel.appendChild(opt);
+    });
+    const noneOpt = document.createElement('option');
+    noneOpt.value = '__none__';
+    noneOpt.textContent = '— No written standard applies (Note / raise as a gap)';
+    sel.appendChild(noneOpt);
+  }
+
+  function getStandardDetail(standardName) {
+    const table = currentPlaybook === 'Front-End' ? FE_STANDARD_DETAIL : BE_STANDARD_DETAIL;
+    return table[standardName] || null;
+  }
+
+  function renderExampleList(ulId, examples) {
+    const ul = document.getElementById(ulId);
+    ul.innerHTML = '';
+    if (!examples || examples.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'cc-example-empty';
+      li.textContent = 'No typical example for this standard.';
+      ul.appendChild(li);
+      return;
+    }
+    examples.forEach(ex => {
+      const li = document.createElement('li');
+      li.textContent = ex;
+      ul.appendChild(li);
+    });
+  }
+
+  function onRedFlagChange() {
+    const isRedFlag = document.querySelector('input[name="step1_redflag"]:checked').value === 'yes';
+    const group = document.getElementById('stepsAfterRedFlag');
+    group.style.display = isRedFlag ? 'none' : 'block';
+    runResolutionEngine();
+  }
+
+  function onStandardChange() {
+    const sel = document.getElementById('standard_select');
+    const panel = document.getElementById('clarityCheckPanel');
+    const noStdNote = document.getElementById('noStandardNote');
+    const afterStandardGroup = document.getElementById('stepsAfterStandard');
+    const val = sel.value;
+
+    const noStandardSelected = (!val || val === '__none__');
+
+    if (noStandardSelected) {
+      panel.style.display = 'none';
+      noStdNote.style.display = 'block';
+      afterStandardGroup.style.display = 'none';
+      runResolutionEngine();
+      return;
+    }
+
+    // A real standard is selected — show Clarity Check panel and Steps 3-5
+    noStdNote.style.display = 'none';
+    afterStandardGroup.style.display = 'block';
+
+    const detail = getStandardDetail(val);
+    if (!detail) {
+      panel.style.display = 'none';
+      runResolutionEngine();
+      return;
+    }
+
+    document.getElementById('ccQuestion').textContent = detail.cc || '—';
+    renderExampleList('ccRedFlagList', detail.redFlag);
+    renderExampleList('ccMissList', detail.miss);
+    renderExampleList('ccSlipList', detail.slip);
+    renderExampleList('ccNoteList', ['No standard broken — a best-practice nudge only, zero points.']);
+
+    const extraNote = document.getElementById('ccExtraNote');
+    if (detail.note) {
+      extraNote.innerHTML = `<strong>Note from the Playbook:</strong> ${detail.note}`;
+      extraNote.style.display = 'block';
+    } else {
+      extraNote.style.display = 'none';
+    }
+
+    panel.style.display = 'block';
+    runResolutionEngine();
+  }
+
+  function togglePlaybook(pb) {
+    currentPlaybook = pb;
+    document.getElementById('pb-frontend').classList.toggle('active', pb === 'Front-End');
+    document.getElementById('pb-backend').classList.toggle('active', pb === 'Back-End');
+    populateStandardDropdown();
+    onStandardChange();
+  }
+
+  function runResolutionEngine() {
+    const isRedFlag = document.querySelector('input[name="step1_redflag"]:checked').value === 'yes';
+    const standardSelected = document.getElementById('standard_select').value;
+    const hasStandard = standardSelected && standardSelected !== '__none__';
+    const tier = document.querySelector('input[name="step3_tier"]:checked').value;
+    const isException = document.querySelector('input[name="step4_exception"]:checked').value === 'yes';
+
+    const panel = document.getElementById('vPanel');
+    const title = document.getElementById('vTitle');
+    const desc = document.getElementById('vDesc');
+    const label = document.getElementById('vLabel');
+
+    // Select HUD elements
+    const h1 = document.getElementById('hud1');
+    const h2 = document.getElementById('hud2');
+    const h3 = document.getElementById('hud3');
+    const h4 = document.getElementById('hud4');
+
+    // Reset styles
+    [h1, h2, h3, h4].forEach(el => el.className = 'hud-step');
+    panel.className = 'verdict-panel';
+
+    // 1. Red Flag Condition
+    if (isRedFlag) {
+      h1.classList.add('resolved');
+      [h2, h3, h4].forEach(el => el.classList.add('bypassed'));
+      
+      panel.classList.add('state-redflag');
+      label.innerText = "Resolved at Step 1: Red Flag";
+      title.innerText = "Red Flag Decision";
+      desc.innerText = "Case resolved immediately. Direct harm to company/client or explicit compliance breach found. No further clarity checks performed.";
+      return;
+    }
+    h1.classList.add('active-resolved');
+
+    // 2. Broken Standard Configuration
+    if (!hasStandard) {
+      h2.classList.add('resolved');
+      [h3, h4].forEach(el => el.classList.add('bypassed'));
+
+      panel.classList.add('state-note');
+      label.innerText = "Resolved at Step 2: Unwritten Guideline";
+      title.innerText = "Note / Feedback Only";
+      desc.innerText = `No standard explicitly applies in the current ${currentPlaybook} playbook. This defaults to a Note at most. Escalate this genuine gap to finalize a written rule.`;
+      return;
+    }
+    h2.classList.add('active-resolved');
+
+    // 3. Clarity Check Tier Alignment
+    h3.classList.add('active-resolved');
+    
+    // 4. Pre-approved Exception Block
+    if (isException) {
+      h4.classList.add('resolved');
+
+      panel.classList.add('state-exception');
+      label.innerText = "Resolved at Step 4: Exception Applied";
+      title.innerText = "Approved Exception";
+      desc.innerText = `An otherwise actionable finding is completely cleared by a pre-approved, documented context carve-out in the ${currentPlaybook} matrix.`;
+      return;
+    }
+
+    // 5. Final tier — resolved at Step 4 (no exception applies)
+    h4.classList.add('resolved');
+    label.innerText = "Resolved at Step 4: Tier Confirmed";
+    
+    if (tier === 'miss') {
+      panel.classList.add('state-miss');
+      title.innerText = "Miss Tier Decision";
+      desc.innerText = `Actionable standard breach recorded under ${currentPlaybook} criteria. Anchor severity based entirely on consequence.`;
+    } else {
+      panel.classList.add('state-slip');
+      title.innerText = "Slip Tier Decision";
+      desc.innerText = `Accidental performance slip recorded under ${currentPlaybook} parameters. Track for iterative calibration logging.`;
+    }
+  }
+
+  function finishDecision() {
+    closeDecisionModal();
+  }
+
+  // ============ DECISION MODAL ============
+  function openDecisionModal() {
+    // Read the current state of the on-page panel and mirror it into the modal
+    const panel = document.getElementById('vPanel');
+    const sourceTitle = document.getElementById('vTitle').innerText;
+    const sourceDesc = document.getElementById('vDesc').innerText;
+    const sourceLabel = document.getElementById('vLabel').innerText;
+
+    const modalCard = document.getElementById('decisionModalCard');
+    // Carry over the state class from the panel to the modal card
+    const stateClasses = ['state-redflag','state-note','state-miss','state-slip','state-exception'];
+    modalCard.classList.remove(...stateClasses);
+    stateClasses.forEach(c => {
+      if (panel.classList.contains(c)) modalCard.classList.add(c);
+    });
+
+    document.getElementById('mLabel').innerText = sourceLabel;
+    document.getElementById('mTitle').innerText = sourceTitle;
+    document.getElementById('mDesc').innerText = sourceDesc;
+
+    // Build the meta line: playbook + standard
+    const stdSel = document.getElementById('standard_select');
+    const stdText = stdSel.value === '__none__'
+      ? 'No written standard applies'
+      : stdSel.options[stdSel.selectedIndex].text;
+    document.getElementById('mMeta').innerHTML =
+      `<b>Playbook:</b> ${currentPlaybook}  &nbsp;·&nbsp;  <b>Standard:</b> ${stdText}`;
+
+    document.getElementById('decisionModal').classList.add('is-open');
+  }
+
+  function closeDecisionModal() {
+    document.getElementById('decisionModal').classList.remove('is-open');
+  }
+
+  function closeDecisionModalIfBackdrop(event) {
+    // Close only if the user clicked the backdrop (not the card itself)
+    if (event.target.id === 'decisionModal') closeDecisionModal();
+  }
+
+  // Press Escape to close
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDecisionModal();
+  });
+
+  // Run calculation immediately on window display load
+  window.onload = function() {
+    populateStandardDropdown();
+    onStandardChange();
+  };
+</script>
+
+</body>
+</html>
